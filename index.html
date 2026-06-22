@@ -316,6 +316,80 @@
     .contact-box { padding: 40px 24px; }
     footer { flex-direction: column; gap: 12px; text-align: center; }
   }
+
+  /* VIDEO SECTION */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .video-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 9/16;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color .3s, transform .3s;
+  }
+  .video-card:hover { border-color: var(--mag); transform: translateY(-4px); }
+  .video-card iframe {
+    width: 100%; height: 100%;
+    border: none; display: block;
+    pointer-events: none;
+  }
+  .video-card .play-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.35);
+    transition: background .3s;
+  }
+  .video-card:hover .play-overlay { background: rgba(0,0,0,0.1); }
+  .play-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--mag);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(232,25,106,0.5);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .video-card:hover .play-btn {
+    transform: scale(1.12);
+    box-shadow: 0 12px 40px rgba(232,25,106,0.7);
+  }
+  .play-btn svg { margin-left: 4px; }
+  .video-num {
+    margin-top: 14px;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  /* Modal */
+  .video-modal {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.95);
+    display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .video-modal.open { display: flex; }
+  .video-modal-inner {
+    position: relative;
+    width: min(420px, 90vw);
+    aspect-ratio: 9/16;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.8);
+  }
+  .video-modal-inner iframe { width: 100%; height: 100%; border: none; }
+  .video-modal-close {
+    position: absolute; top: 20px; right: 24px;
+    font-size: 2rem; color: white; cursor: pointer;
+    background: none; border: none; line-height: 1;
+    opacity: 0.7; transition: opacity .2s; z-index: 10;
+  }
+  .video-modal-close:hover { opacity: 1; }
+  .cat-video .card-label { color: var(--mag); }
+
 </style>
 </head>
 <body>
@@ -328,6 +402,7 @@
     <a href="#marcas">Marcas</a>
     <a href="#local">Local</a>
     <a href="#branding">Branding</a>
+    <a href="#videos">Vídeos</a>
     <a href="#sobre">Sobre</a>
     <a href="#contato">Contato</a>
   </div>
@@ -403,6 +478,70 @@
   </div>
   <div class="grid grid-wide" id="grid-branding"></div>
 </section>
+
+
+<div class="divider"></div>
+
+<!-- VIDEOS -->
+<section id="videos" class="cat-video">
+  <div class="section-header">
+    <div class="section-label">05 — Audiovisual</div>
+    <h2 class="section-title">EDIÇÃO <span class="c-mag">DE</span><br>VÍDEO</h2>
+  </div>
+  <div class="video-grid" id="grid-videos"></div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+  <div class="video-modal-inner">
+    <iframe id="videoModalFrame" src="" allowfullscreen allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+const VIDEO_IDS = ["1xbzPuPSvdKot0vJtEegawqpn6dd22BWy", "1gZg2nQc54NZReMiR5Cku_JSh8vPu0DXi", "1yuUdVo4fRgHBYsP7RBtaQe8nznbWc92Q", "1YHfftTQLOPx2yNT1hiq2wjehXUgQX5D2", "1wfK1KMrCWBwjc4U9wAtaUgA87qcj2u6g", "1T2dtNWZ6A7y_6jwPTf3-Pn2tV3zeQI5D", "1XiM3P10uzrSylmfUtpo-AsgMlptFhC9z", "1t45EZr4hhGf1w-dxtDAySPKrjaCaTpNA", "1vaeWG_Tcxbdhh7DFTZQwU0f5d5xTrC_b", "1IRsmhsi7stxdn2gbTRoHAKnMYQNUjDdU", "10vAjlWhgKEkoN9WeGH6eMhHOuQKPn9K7"];
+
+function buildVideoGrid() {
+  const grid = document.getElementById('grid-videos');
+  VIDEO_IDS.forEach((id, i) => {
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <iframe src="https://drive.google.com/file/d/${id}/preview" loading="lazy"></iframe>
+      <div class="play-overlay">
+        <div class="play-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+        </div>
+        <div class="video-num">Vídeo ${String(i+1).padStart(2,'0')}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openVideoModal(id));
+    grid.appendChild(card);
+  });
+}
+
+function openVideoModal(id) {
+  document.getElementById('videoModalFrame').src =
+    `https://drive.google.com/file/d/${id}/preview?autoplay=1`;
+  document.getElementById('videoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoModalFrame').src = '';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideoModal();
+});
+
+buildVideoGrid();
+</script>
 
 <div class="divider"></div>
 
