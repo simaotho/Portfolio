@@ -33,8 +33,8 @@ function render(cat){
 for(const cat of ['Destaques','Todos',...new Set(projects.map(p=>p.cat))]){const b=document.createElement('button');b.textContent=cat;b.onclick=()=>render(cat);$('#filters').append(b)}
 render('Destaques')
 const titles=['Summer Reggae · The Wailers e Pato Banton','São Paulo · Reel','2 milhões','Dança · Formato quadrado','Avião','Belli · Toda Hora','Reel · Decolagem','Reel V3','The Wailers','Sacomã','Vídeo convite','Comercial de TV · 30s']
-$('#films').innerHTML=titles.map((t,i)=>`<button class="clip" onclick="play(${i-1})"><div class="visual"><img loading="lazy" alt="" src="assets/${i?i-1:'live'}.jpg"><b>▶</b></div><h3>${t}</h3></button>`).join('')
+$('#films').innerHTML=titles.map((t,i)=>`<button class="clip" aria-label="Assistir a ${t}" onclick="play(${i-1})"><div class="visual"><img loading="lazy" alt="" src="assets/${i?i-1:'live'}.jpg"><b>▶</b></div></button>`).join('')
 function play(i){
  const url='https://drive.google.com/file/d/'+videoIds[i]
- show(`<small>Audiovisual</small><h2 id="titulo">${titles[i+1]}</h2>`+(i<0?'<video src="assets/reels.mp4" controls autoplay playsinline poster="assets/live.jpg"></video>':`<iframe title="${titles[i+1]}" src="${url}/preview" allowfullscreen></iframe><a href="${url}/view" target="_blank" rel="noopener">Abrir no Google Drive ↗</a>`))
+ show(`<span id="titulo" hidden>${titles[i+1]}</span>`+(i<0?'<video src="assets/reels.mp4" controls autoplay playsinline poster="assets/live.jpg"></video>':`<iframe title="${titles[i+1]}" src="${url}/preview" allowfullscreen></iframe><a href="${url}/view" target="_blank" rel="noopener">Abrir no Google Drive ↗</a>`))
 }
