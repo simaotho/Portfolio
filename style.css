@@ -9,3 +9,22 @@ dialog{background:#161616;color:inherit;border:1px solid #444;width:min(96vw,104
 @media(max-width:390px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 h1{line-height:1.14}.brands strong:nth-child(4){letter-spacing:0} @media(max-width:450px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}}
+
+/* Galeria audiovisual */
+#films { row-gap: 20px; }
+.clip .visual { margin: 0; }
+.clip h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.clip:focus-visible { outline: 2px solid var(--l); outline-offset: 4px; }
+@media (max-width: 700px) { #films { row-gap: 10px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .clip .visual img:first-child { transition: transform .45s ease; }
+  .clip:hover .visual img:first-child { transform: scale(1.06); }
+}
